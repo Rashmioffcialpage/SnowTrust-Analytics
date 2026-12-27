@@ -93,3 +93,9 @@ automatically installed by cloning this repository.
 ## Publishing validation
 
 ![SnowTrust publish gate and test results](docs/images/data-quality.png)
+
+
+## Video walkthroughs
+
+- [Watch demo 1](docs/videos/snowtrust-demo-1.webm)
+- [Watch demo 2](docs/videos/snowtrust-demo-2.webm)
