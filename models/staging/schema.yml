@@ -1,0 +1,57 @@
+version: 2
+sources:
+- name: raw
+  database: SNOWTRUST
+  schema: '{{ var(''raw_schema'', ''RAW'') }}'
+  tables:
+  - name: customers
+    identifier: CUSTOMERS
+    columns: &id001
+    - name: customer_id
+      data_tests:
+      - not_null
+      - unique
+  - name: opportunities
+    identifier: OPPORTUNITIES
+    columns: &id002
+    - name: opportunity_id
+      data_tests:
+      - not_null
+      - unique
+  - name: subscriptions
+    identifier: SUBSCRIPTIONS
+    columns: &id003
+    - name: subscription_id
+      data_tests:
+      - not_null
+      - unique
+  - name: product_usage_daily
+    identifier: PRODUCT_USAGE_DAILY
+    columns: &id004
+    - name: usage_id
+      data_tests:
+      - not_null
+      - unique
+  - name: invoices
+    identifier: INVOICES
+    columns: &id005
+    - name: invoice_id
+      data_tests:
+      - not_null
+      - unique
+models:
+- name: stg_customers
+  description: Typed source projection for synthetic customers data.
+  columns: *id001
+- name: stg_opportunities
+  description: Typed source projection for synthetic opportunities data.
+  columns: *id002
+- name: stg_subscriptions
+  description: Typed source projection for synthetic subscriptions data.
+  columns: *id003
+- name: stg_product_usage_daily
+  description: Typed source projection for synthetic product_usage_daily data.
+  columns: *id004
+- name: stg_invoices
+  description: Typed source projection for synthetic invoices data.
+  columns: *id005

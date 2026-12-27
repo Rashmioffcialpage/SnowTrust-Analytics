@@ -1,0 +1,17 @@
+.venv/
+.env
+.streamlit/secrets.toml
+profiles.yml
+target/
+logs/
+dbt_packages/
+__pycache__/
+.DS_Store
+
+.secrets/
+.agents/
+.claude/
+.user.yml
+.agents/
+.claude/
+.user.yml
