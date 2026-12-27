@@ -1,5 +1,7 @@
 # SnowTrust Analytics
 
+![SnowTrust executive dashboard](docs/images/executive-dashboard.png)
+
 A Snowflake analytics engineering portfolio project for reliable
 GTM reporting with data quality checks and controlled dashboard access.
 
