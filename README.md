@@ -64,9 +64,26 @@ Validation should block publication. Repair and retry:
 
 ## Current limitations
 
-- Local prototype with synthetic data; no automated schedule yet.
+- Local prototype with synthetic data. A daily 9:00 AM cron job is installed on the development Mac; unattended execution is not yet verified.
 - Publisher uses SYSADMIN; dashboard uses SNOWTRUST_READER.
 - Both use the same login, which still holds administrative roles.
 - Publish status is a local record, not a warehouse audit ledger.
-- Candidate schemas remain available for inspection.
+- Each run attempts to remove its temporary schemas; local test logs remain.
 - Direct dbt builds can bypass the publishing gate.
+
+## Scheduled publishing
+
+The local cron job runs scripts/run_pipeline.sh daily at 9:00 AM
+in the Mac's local timezone. The Mac must be awake, online, and
+have permission to access the project files.
+
+Inspect the installed schedule:
+
+    crontab -l
+
+Inspect execution output:
+
+    tail -n 50 logs/scheduled_publish.log
+
+The cron registration belongs to the local machine and is not
+automatically installed by cloning this repository.

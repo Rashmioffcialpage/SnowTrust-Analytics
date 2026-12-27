@@ -134,5 +134,18 @@ try:
             f"{len(tests)} tests passed. Both dashboard tables updated.",
         )
 finally:
-    connection.close()
-    lock.close()
+    try:
+        with connection.cursor() as cleanup:
+            for suffix in ("ANALYTICS", "STAGING", "RAW"):
+                cleanup.execute(
+                    f"DROP SCHEMA IF EXISTS SNOWTRUST.{prefix}{suffix}"
+                )
+    except Exception as error:
+        print(
+            "Temporary schema cleanup failed:",
+            type(error).__name__,
+            file=sys.stderr,
+        )
+    finally:
+        connection.close()
+        lock.close()
