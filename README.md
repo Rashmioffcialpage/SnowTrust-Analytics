@@ -89,3 +89,7 @@ Inspect execution output:
 
 The cron registration belongs to the local machine and is not
 automatically installed by cloning this repository.
+
+## Publishing validation
+
+![SnowTrust publish gate and test results](docs/images/data-quality.png)
